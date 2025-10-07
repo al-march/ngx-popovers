@@ -65,6 +65,8 @@ export class NgxTooltip implements OnChanges {
   @Input()
   middleware: MiddlewareList = this.config.middleware;
 
+  styleClass = input(this.config.styleClass || '');
+
   strategy = input(this.config.strategy);
 
   private _ngxValue = false;

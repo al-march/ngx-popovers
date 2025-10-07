@@ -101,6 +101,8 @@ export class PopoverComponent implements OnChanges {
   @Input({ transform: booleanAttribute })
   value = false;
 
+  styleClass = input(this.config.styleClass || "");
+
   @Output()
   valueChange = new EventEmitter<boolean>();
 

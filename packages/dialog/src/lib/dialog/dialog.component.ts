@@ -3,9 +3,10 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
+  computed,
   ContentChild,
   EventEmitter,
-  inject,
+  inject, input,
   Input,
   Output,
   signal,
@@ -62,6 +63,8 @@ export class DialogComponent implements AfterViewInit {
   @Input()
   closeOnBackdropClick = this.config.closeOnBackdropClick;
 
+  styleClass = input(this.config.styleClass || "");
+
   @Output()
   valueChange = new EventEmitter<boolean>();
 
@@ -78,6 +81,16 @@ export class DialogComponent implements AfterViewInit {
   animationDone = new EventEmitter<AnimationEvent>();
 
   isAnimating = signal(false);
+  dialogClasses = computed(() => {
+    const defaultClass = { 'ngx-dialog-container': true };
+    const res: Record<string, true> = {};
+    if (this.styleClass()) {
+      this.styleClass().split(' ').forEach((className) => {
+        res[className] = true;
+      })
+    }
+    return {...res, ...defaultClass};
+  })
 
   ngAfterViewInit() {
     if (!this.templateRef) {

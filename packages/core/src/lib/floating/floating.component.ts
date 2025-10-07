@@ -70,6 +70,18 @@ export class FloatingComponent implements AfterViewInit, OnChanges, DoCheck, OnD
   arrow = model<Arrow>();
   middleware = input(this.config.middleware);
   bindTo = input(this.config.bindTo);
+  styleClass = input(this.config.styleClass || '');
+
+  floatingClasses = computed(() => {
+    const defaultClass = { 'floating': true };
+    const res: Record<string, true> = {};
+    if (this.styleClass()) {
+      this.styleClass().split(' ').forEach((className) => {
+        res[className] = true;
+      })
+    }
+    return {...res, ...defaultClass};
+  });
 
   clickedOutside = output<Element>();
   clickedInside = output<Element>();

@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Component, Input } from '@angular/core';
+import { Component, input, Input } from '@angular/core';
 import { PopoverModule } from '../popover.module';
 import { Arrow, awaitTime } from '@ngx-popovers/core';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
@@ -11,13 +11,14 @@ import { PopoverComponent } from './popover.component';
   template: `
     <ngx-popover
       [(value)]="value"
+      [styleClass]="styleClass()"
     >
       <button>Trigger</button>
-      
+
       <ng-template ngx-popover-template>
         <p id="popover-content">Lorem ipsum dolor.</p>
       </ng-template>
-      
+
       <ngx-arrow />
     </ngx-popover>
   `,
@@ -26,6 +27,8 @@ import { PopoverComponent } from './popover.component';
 class PopoverTest {
   @Input()
   value = false;
+
+  styleClass = input("");
 }
 
 describe('PopoverComponent', () => {
@@ -209,5 +212,20 @@ describe('PopoverComponent', () => {
       expect(close).not.toHaveBeenCalled();
       expect(popover().value).not.toBeFalsy();
     });
+  });
+
+  it('should set additional classes', async () => {
+    fixture.componentRef.setInput('styleClass', "additional-class");
+    document.body.click();
+    fixture.detectChanges();
+    await awaitTime();
+
+    const popoverEl = document.querySelector('.floating')!;
+    expect(popoverEl.classList.contains('additional-class')).toBeTruthy();
+
+    fixture.componentRef.setInput('styleClass', "first-class second-class");
+    fixture.detectChanges();
+    expect(popoverEl.classList.contains('first-class')).toBeTruthy();
+    expect(popoverEl.classList.contains('second-class')).toBeTruthy();
   });
 });
